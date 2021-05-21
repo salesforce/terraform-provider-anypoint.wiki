@@ -17,7 +17,7 @@ Following is a list of available parameters to use this data source:
 
 | **Parameter** | **Description** |
 |:--------------|:-----------------|
-| orgid         | the organisation id |
+| orgid         | The organisation id |
 
 **Example**
 ```terraform
@@ -81,8 +81,72 @@ all = {
 
 <details>
 <summary>anypoint_vpc</summary>
+<p>
+
+To get a specific VPC in a given organisation (business group). 
+
+Following is a list of available parameters to use this data source: 
+</p>
+
+| **Parameter** | **Description** |
+|:--------------|:-----------------|
+| orgid         | The organisation id |
+| id            | The VPC Id |
 
 
+**Example**
+```terraform
+ data "anypoint_vpc" "myvpc" {
+   orgid = "YOUR_ORG_ID"
+   id = "YOUR_VPC_ID"
+ }
+ output "vpc" {
+   value = data.anypoint_vpc.myvpc
+ }
+```
+**Result**
+```terraform
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
 
+Outputs:
+
+vpc = {
+  "associated_environments" = tolist([])
+  "cidr_block" = "10.0.0.0/20"
+  "firewall_rules" = tolist([
+    {
+      "cidr_block" = "0.0.0.0/0"
+      "from_port" = 8081
+      "protocol" = "tcp"
+      "to_port" = 8082
+    },
+    {
+      "cidr_block" = "10.0.0.0/20"
+      "from_port" = 8091
+      "protocol" = "tcp"
+      "to_port" = 8092
+    },
+  ])
+  "id" = "vpc-048f6d04121776362"
+  "internal_dns_servers" = tolist([])
+  "internal_dns_special_domains" = tolist([])
+  "is_default" = false
+  "name" = "myAwesomeVPC_sab_test"
+  "orgid" = "aa1f55d6-213d-4f60-845c-207286484cd1"
+  "owner_id" = "aa1f55d6-213d-4f60-845c-207286484cd1"
+  "region" = "us-east-1"
+  "shared_with" = tolist([])
+  "vpc_routes" = tolist([
+    {
+      "cidr" = "10.0.0.0/20"
+      "next_hop" = "Local"
+    },
+    {
+      "cidr" = "0.0.0.0/0"
+      "next_hop" = "Internet Gateway"
+    },
+  ])
+}
+```
 ---
 </details>
