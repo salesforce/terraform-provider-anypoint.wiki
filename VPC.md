@@ -2,6 +2,59 @@
 
 ## Resource
 
+Following are the supported parameters for creating a VPC Resource:
+
+| **Parameter** | **Description**     | **Required**  | **Updatable** |
+|:--------------|:--------------------|:--------------|:--------------|
+| name      | The VPC name.           | Yes | Yes.    |
+| region    | The VPC's Region.       | Yes |  Yes, **Forces Recreation** |
+| owner_id  | The VPC owner's id      | Yes | Yes. **Forces Recreation** |
+| orgid     | The VPC organisation id | Yes | Yes. **Forces Recreation** |
+| cidr_block | The VPC CIDR Block     | Yes | Yes. **Forces Recreation** |
+| internal_dns_servers | List of DNS servers | No | Yes |
+| internal_dns_special_domains | List of DNS special Domains to be resolved using previous dns servers | No | Yes |
+| is_default                   | Make the VPC default. | No. Default to False | Yes |
+| associated_environments      | List of environment ids associated to the VPC | No | Yes. |
+| shared_with                  | List of shared with. | No | Yes |
+| firewall_rules               | List of firewall rules | No | Yes | 
+| vpc_routes                   | List of VPC routes     | No | Yes |
+
+```terraform
+resource "anypoint_vpc" "avpc" {
+  name = "myAwesomeVPC"
+  region = "us-east-2"
+  owner_id = ""
+  cidr_block = "192.168.0.0/24"
+  internal_dns_servers = []
+  internal_dns_special_domains = []
+  is_default = true
+  associated_environments = []
+  shared_with = []
+  firewall_rules = [{
+      "cidr_block" = "0.0.0.0/0"
+      "from_port" = 8081
+      "protocol" = "tcp"
+      "to_port" = 8082
+    },
+    {
+      "cidr_block" = "10.0.0.0/20"
+      "from_port" = 8091
+      "protocol" = "tcp"
+      "to_port" = 8092
+  }]
+  vpc_routes = [
+    {
+      "cidr" = "10.0.0.0/20"
+      "next_hop" = "Local"
+    },
+    {
+      "cidr" = "0.0.0.0/0"
+      "next_hop" = "Internet Gateway"
+    },
+  ]
+}
+```
+
 
 ## Data Source
 List of VPC data sources
