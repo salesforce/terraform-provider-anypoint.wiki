@@ -1,5 +1,3 @@
-# VPC
-
 ## Resource
 
 Following are the supported parameters for creating a VPC Resource:
