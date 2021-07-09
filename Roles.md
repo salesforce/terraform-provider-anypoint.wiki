@@ -30,149 +30,97 @@ resource "anypoint_rolegroup_roles" "assignedRoles" {
 
 
 ## Data Source
-List of VPC data sources
+List of Roles data sources
 
 <details>
-<summary>anypoint_vpcs</summary>
+<summary>anypoint_roles</summary>
 <p>
 
-To get a list of available VPCs in a given organisation (business group). 
+To get a list of available Roles. 
 
 Following is a list of available parameters to use this data source: 
 </p>
 
 | **Parameter** | **Description** |
 |:--------------|:-----------------|
-| orgid         | The organisation id |
+| params        | block with search parameters. this block should be repeated only once. see below for details. This block is optional|
+
 
 **Example**
 ```terraform
- data "anypoint_vpcs" "all" {
-   orgid = "YOUR_ORG_ID"
- }
- output "all" {
-   value = data.anypoint_vpcs.all
- }
+data "anypoint_roles" "roles" {
+  params {
+    name             = ""     // search by the name of a role
+    description      = ""     // search by the description of a role 
+    include_internal = ""     // to include internal roles in results
+    search           = ""     // a search string to use for partial matches of role names
+    offset           = 0      // pagination parameter to start returning results from this position of matches. default 0
+    limit            = 150    // pagination parameter for how many results to return. default 200
+    ascending        = true   // sort order for filtering. default true
+  }
+}
+
+output "roles" {
+  value = data.anypoint_roles.roles
+}
 ```
 **Result**
 ```terraform
 Outputs:
 
-all = {
-  "id" = "1621588233"
-  "orgid" = "xxxxx-xxxxxx-xxxx-xxx-xxxxxx"
-  "vpcs" = tolist([
+roles = {
+  "id" = "1625824496"
+  "len" = 3
+  "params" = toset([
     {
-      "associated_environments" = tolist([])
-      "cidr_block" = "10.0.0.0/20"
-      "firewall_rules" = tolist([
-        {
-          "cidr_block" = "0.0.0.0/0"
-          "from_port" = 8081
-          "protocol" = "tcp"
-          "to_port" = 8082
-        },
-        {
-          "cidr_block" = "10.0.0.0/20"
-          "from_port" = 8091
-          "protocol" = "tcp"
-          "to_port" = 8092
-        },
-      ])
-      "id" = "vpc-048f6d04121776362"
-      "internal_dns_servers" = tolist([])
-      "internal_dns_special_domains" = tolist([])
-      "is_default" = false
-      "name" = "myAwesomeVPC_sab_test"
-      "owner_id" = "aa1f55d6-213d-4f60-845c-207286484cd1"
-      "region" = "us-east-1"
-      "shared_with" = tolist([])
-      "vpc_routes" = tolist([
-        {
-          "cidr" = "10.0.0.0/20"
-          "next_hop" = "Local"
-        },
-        {
-          "cidr" = "0.0.0.0/0"
-          "next_hop" = "Internet Gateway"
-        },
-      ])
+      "ascending" = true
+      "description" = ""
+      "include_internal" = false
+      "limit" = 200
+      "name" = ""
+      "offset" = 0
+      "search" = "exchange"
     },
   ])
+  "roles" = tolist([
+    {
+      "description" = "Gives permission to view, create, share, deprecate, delete, and download assets within a business group. Also gives permission to edit asset portal content for an existing asset version"
+      "internal" = false
+      "name" = "Exchange Administrator"
+      "namespaces" = tolist([
+        "exchange",
+      ])
+      "org_id" = ""
+      "role_id" = "bc402b36-438d-430d-88c1-b2a14726a863"
+      "shareable" = false
+    },
+    {
+      "description" = "Gives permission to view, create, and download assets within a business group. Also gives permission to edit asset portal content in an existing asset version"
+      "internal" = false
+      "name" = "Exchange Contributor"
+      "namespaces" = tolist([
+        "exchange",
+      ])
+      "org_id" = ""
+      "role_id" = "d5b3fd8a-abe9-48de-a4e1-01040ca99b2e"
+      "shareable" = false
+    },
+    {
+      "description" = "Gives permission to view and download assets within a business group"
+      "internal" = false
+      "name" = "Exchange Viewer"
+      "namespaces" = tolist([
+        "exchange",
+      ])
+      "org_id" = ""
+      "role_id" = "98f87b9d-3e41-49cc-a171-f2580a742049"
+      "shareable" = false
+    },
+  ])
+  "total" = 3
 }
+
 ```
 
 ----
-</details>
-
-<details>
-<summary>anypoint_vpc</summary>
-<p>
-
-To get a specific VPC in a given organisation (business group). 
-
-Following is a list of available parameters to use this data source: 
-</p>
-
-| **Parameter** | **Description** |
-|:--------------|:-----------------|
-| orgid         | The organisation id |
-| id            | The VPC Id |
-
-
-**Example**
-```terraform
- data "anypoint_vpc" "myvpc" {
-   orgid = "YOUR_ORG_ID"
-   id = "YOUR_VPC_ID"
- }
- output "vpc" {
-   value = data.anypoint_vpc.myvpc
- }
-```
-**Result**
-```terraform
-Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
-
-Outputs:
-
-vpc = {
-  "associated_environments" = tolist([])
-  "cidr_block" = "10.0.0.0/20"
-  "firewall_rules" = tolist([
-    {
-      "cidr_block" = "0.0.0.0/0"
-      "from_port" = 8081
-      "protocol" = "tcp"
-      "to_port" = 8082
-    },
-    {
-      "cidr_block" = "10.0.0.0/20"
-      "from_port" = 8091
-      "protocol" = "tcp"
-      "to_port" = 8092
-    },
-  ])
-  "id" = "vpc-048f6d04121776362"
-  "internal_dns_servers" = tolist([])
-  "internal_dns_special_domains" = tolist([])
-  "is_default" = false
-  "name" = "myAwesomeVPC_sab_test"
-  "orgid" = "aa1f55d6-213d-4f60-845c-207286484cd1"
-  "owner_id" = "aa1f55d6-213d-4f60-845c-207286484cd1"
-  "region" = "us-east-1"
-  "shared_with" = tolist([])
-  "vpc_routes" = tolist([
-    {
-      "cidr" = "10.0.0.0/20"
-      "next_hop" = "Local"
-    },
-    {
-      "cidr" = "0.0.0.0/0"
-      "next_hop" = "Internet Gateway"
-    },
-  ])
-}
-```
----
 </details>
